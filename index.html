@@ -1139,7 +1139,7 @@
     window.__listingLive = false;
     /* =====================================================================
        Shielded Nakas 盾卫空战 · Shielded Skies — 公开版（静态页）
-       数据来源（构建时快照 2026-12-21，项目公开接口 shielded-api.ord-dropz.xyz）：
+       数据来源（构建时快照 2026-12-22，项目公开接口 shielded-api.ord-dropz.xyz）：
        - 注册表 /api/shielded/collection：合集 3,333 个编号（#0–#3332），实际
          存在 3,327 件；缺号 6 个 = [1612, 1613, 2816, 2817, 2881, 2889]。
        - 挂牌价 /api/shielded/listings：仅在售的 59 件有真实挂牌价（sats），v8 起页面打开时尝试实时同步 listings，成功用新池并存下上一次，失败延用上一次、首次失败用本快照；
@@ -1148,7 +1148,7 @@
          运行时零图片网络请求。
        ===================================================================== */
 
-    var PRICE_MAP = {2515:5000000,226:2000000,3106:1690000,821:1500000,2918:1500000,762:1400000,56:1300000,3202:1300000,1234:1234000,1121:1200000,467:1180000,1336:1050000,284:1000000,99:990000,1144:900000,2836:900000,39:890000,2641:889000,579:888000,3122:888000,193:820000,465:800000,2241:790000,1230:750000,577:720000,98:700000,1052:690000,3064:650000,1581:640000,1442:600000,2177:599000,2032:550000,3120:550000,1609:549000,209:530000,1323:530000,1976:530000,1361:500000,2357:500000,1945:495000,973:480000,572:460000,936:440000,2341:440000,764:424000,2582:394000,1372:384000,3235:370000,1655:350000,2001:350000,2022:350000,2743:350000,2970:350000,3028:350000,1024:345000,1435:344000,1143:340000,2099:340000,2760:340000};
+    var PRICE_MAP = {2515:5000000,226:2000000,3106:1690000,821:1500000,2918:1500000,762:1400000,56:1300000,3202:1300000,1234:1234000,1121:1200000,467:1180000,1336:1050000,284:1000000,99:990000,1144:900000,2836:900000,39:890000,2641:889000,579:888000,3122:888000,193:820000,465:800000,2241:790000,1230:750000,577:720000,98:700000,1052:690000,3064:650000,1581:640000,2177:599000,2032:550000,3120:550000,1609:549000,209:530000,1323:530000,1976:530000,1361:500000,2357:500000,3161:498000,973:480000,572:460000,629:450000,936:440000,2341:440000,764:424000,1442:404000,2582:394000,1372:384000,1655:350000,2001:350000,2022:350000,2743:350000,2970:350000,3028:350000,1945:349000,1024:345000,1435:344000,2099:340000,3235:330000};
     var GHOST_IDS = [1612, 1613, 2816, 2817, 2881, 2889];
     var MAX_ID = 3332;
     function isGhostId(id) { return GHOST_IDS.indexOf(id) >= 0; }
@@ -4407,7 +4407,7 @@
       _setText("footSummary", "页面说明", "About this page");
       document.querySelectorAll(".listing-count").forEach(function (el) { el.textContent = String(LISTED_SORTED.length); });
       if (typeof window.__refreshSyncLabels === "function" && window.__liveSync) window.__refreshSyncLabels();
-      else document.querySelectorAll(".listing-source").forEach(function (el) { el.textContent = window.__listingLive ? T("实时", "live") : T("构建时快照 2026-12-21", "snapshot 2026-11-21"); });
+      else document.querySelectorAll(".listing-source").forEach(function (el) { el.textContent = window.__listingLive ? T("实时", "live") : T("构建时快照 2026-12-22", "snapshot 2026-11-21"); });
       if (typeof ULT_ORDER !== "undefined") {
         ULT_ORDER.forEach(function (id) { var btn = $("ultChip_" + id); if (btn) btn.innerHTML = '<span class="un">' + ULTS[id].name + '</span><span class="ud">' + ULTS[id].desc + "</span>"; });
       }
@@ -5702,7 +5702,7 @@
   window.__liveSync = null;
   window.__syncLabel = function () {
     var s = window.__liveSync;
-    if (!s) return T("构建时快照 2026-12-21", "snapshot 2026-11-21");
+    if (!s) return T("构建时快照 2026-12-22", "snapshot 2026-11-21");
     if (s.source === "proxy") {
       var ds = "";
       try { if (s.ts) ds = new Date(s.ts).toLocaleString(isEn() ? "en-US" : "zh-CN"); } catch (e) {}
@@ -5718,7 +5718,7 @@
       try { if (s.ts) ds = new Date(s.ts).toLocaleString(isEn() ? "en-US" : "zh-CN"); } catch (e) {}
       return T("上一次同步", "last sync") + (ds ? " " + ds : "");
     }
-    return T("构建时快照 2026-12-21", "snapshot 2026-10-30");
+    return T("构建时快照 2026-12-22", "snapshot 2026-10-30");
   };
   window.__refreshSyncLabels = function () {
     try {
